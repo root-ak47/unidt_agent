@@ -1,0 +1,495 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: fwd-quotation-agent
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables:
+  - description: ''
+    id: 1d15fb93-3a3d-4c12-98c5-a9f61171471e
+    name: api_response
+    selector:
+    - conversation
+    - api_response
+    value: ''
+    value_type: string
+  - description: ''
+    id: 2619dc77-e2ac-4670-a254-1ce401a1da22
+    name: session_id
+    selector:
+    - conversation
+    - session_id
+    value: ''
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 128
+        batch_count_limit: 200
+        file_size_limit: 4096
+        image_file_size_limit: 64
+        video_file_size_limit: 512
+        workflow_file_upload_limit: 50
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: 1740032624090-source-1741247378022-target
+      selected: false
+      source: '1740032624090'
+      sourceHandle: source
+      target: '1741247378022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: assigner
+      id: 1740033013909-source-1741249470445-target
+      selected: false
+      source: '1740033013909'
+      sourceHandle: source
+      target: '1741249470445'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: assigner
+        targetType: http-request
+      id: 1741249470445-source-1740032517726-target
+      source: '1741249470445'
+      sourceHandle: source
+      target: '1740032517726'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: if-else
+      id: 1740032492208-source-1741249461713-target
+      source: '1740032492208'
+      sourceHandle: source
+      target: '1741249461713'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: code
+      id: 1741249461713-true-1740033013909-target
+      source: '1741249461713'
+      sourceHandle: 'true'
+      target: '1740033013909'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1741249461713-false-1741250043033-target
+      source: '1741249461713'
+      sourceHandle: 'false'
+      target: '1741250043033'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: assigner
+      id: 1740032517726-source-1741250358519-target
+      source: '1740032517726'
+      sourceHandle: source
+      target: '1741250358519'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: assigner
+        targetType: code
+      id: 1741250358519-source-1740032624090-target
+      source: '1741250358519'
+      sourceHandle: source
+      target: '1740032624090'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: assigner
+      id: 1741250043033-source-1741250748869-target
+      source: '1741250043033'
+      sourceHandle: source
+      target: '1741250748869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: assigner
+        targetType: code
+      id: 1741250748869-source-1740032624090-target
+      source: '1741250748869'
+      sourceHandle: source
+      target: '1740032624090'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: scene_name
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: scene_name
+      height: 87
+      id: '1740032492208'
+      position:
+        x: -351.44873398682705
+        y: 421.9029237947316
+      positionAbsolute:
+        x: -351.44873398682705
+        y: 421.9029237947316
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-27
+            key: ''
+            type: text
+            value: "{\n        \"session_id\": \"{{#1740033013909.session_id#}}\"\
+              ,\n        \"scene_name\": \"{{#1740032492208.scene_name#}}\"\n    }"
+          type: json
+        desc: ''
+        headers: Content-Type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: start
+        type: http-request
+        url: http://121.46.237.139:18691/start
+        variables: []
+      height: 132
+      id: '1740032517726'
+      position:
+        x: 809.4738960408905
+        y: 377.07157284765503
+      positionAbsolute:
+        x: 809.4738960408905
+        y: 377.07157284765503
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "import json\n\ndef main(response):\n    whole_text = \"\"\n    for\
+          \ chunk in response.split(\"\\r\\n\\r\\n\"):\n        if chunk and \"data:\
+          \ \" in chunk and \"data: [DONE]\" not in chunk:\n            delta = json.loads(chunk.replace(\"\
+          data: \", \"\"))[\"delta\"]\n            whole_text += delta\n\n    return\
+          \ {\n        \"whole_text\": whole_text\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          whole_text:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - conversation
+          - api_response
+          variable: response
+      height: 51
+      id: '1740032624090'
+      position:
+        x: 1369.3677856326321
+        y: 582.9681373771707
+      positionAbsolute:
+        x: 1369.3677856326321
+        y: 582.9681373771707
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "import uuid\n\ndef main():\n    return {\n        \"session_id\": str(uuid.uuid4().hex)\n\
+          \    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          session_id:
+            children: null
+            type: string
+        selected: false
+        title: generate session id
+        type: code
+        variables: []
+      height: 51
+      id: '1740033013909'
+      position:
+        x: 243.9549266667862
+        y: 406.1504469614181
+      positionAbsolute:
+        x: 243.9549266667862
+        y: 406.1504469614181
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1740032624090.whole_text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 100
+      id: '1741247378022'
+      position:
+        x: 1628.8330747329949
+        y: 548.6583604643428
+      positionAbsolute:
+        x: 1628.8330747329949
+        y: 548.6583604643428
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 1abaf28b-48d2-4a6f-bec7-48ecb0444174
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - session_id
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 123
+      id: '1741249461713'
+      position:
+        x: -40.50912002224152
+        y: 432.0054568240638
+      positionAbsolute:
+        x: -40.50912002224152
+        y: 432.0054568240638
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1740033013909'
+          - session_id
+          variable_selector:
+          - conversation
+          - session_id
+          write_mode: over-write
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 85
+      id: '1741249470445'
+      position:
+        x: 518.7511314368681
+        y: 377.07157284765503
+      positionAbsolute:
+        x: 518.7511314368681
+        y: 377.07157284765503
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-9
+            key: ''
+            type: text
+            value: "{\n\"session_id\": \"{{#conversation.session_id#}}\", \n\"query\"\
+              : \"{{#sys.query#}}\"\n}"
+          type: json
+        desc: ''
+        headers: Content-Type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: reply
+        type: http-request
+        url: http://121.46.237.139:18691/reply
+        variables: []
+      height: 132
+      id: '1741250043033'
+      position:
+        x: 735.2448095924667
+        y: 599.4615991952819
+      positionAbsolute:
+        x: 735.2448095924667
+        y: 599.4615991952819
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1740032517726'
+          - body
+          variable_selector:
+          - conversation
+          - api_response
+          write_mode: over-write
+        selected: false
+        title: 变量赋值 2
+        type: assigner
+        version: '2'
+      height: 85
+      id: '1741250358519'
+      position:
+        x: 1120.4992676138704
+        y: 473.80750933548995
+      positionAbsolute:
+        x: 1120.4992676138704
+        y: 473.80750933548995
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1741250043033'
+          - body
+          variable_selector:
+          - conversation
+          - api_response
+          write_mode: over-write
+        selected: false
+        title: 变量赋值 3
+        type: assigner
+        version: '2'
+      height: 85
+      id: '1741250748869'
+      position:
+        x: 1069.4269001691985
+        y: 641.4759054917281
+      positionAbsolute:
+        x: 1069.4269001691985
+        y: 641.4759054917281
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: 43.52900687473266
+      y: -100.14538480288553
+      zoom: 0.5400298753223592
